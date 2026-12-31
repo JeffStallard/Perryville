@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const context={window:{}};
+vm.runInNewContext(fs.readFileSync('explorer/config.js','utf8'),context);
+globalThis.window=context.window;
+globalThis.location={search:'',pathname:'/',hash:''};
+globalThis.document={querySelector:()=>null};
+const code=fs.readFileSync('explorer/app.js','utf8').split("$('#search').addEventListener")[0];
+const dynamic=code.replaceAll('export function ','function ')+'\nreturn {buildItems,filteredItems,state,searchTerms,isSiteFile,folderLabel,parseCsv,setItems:value=>items=value};';
+const x=Function(dynamic)();
+const data={tasks:[{number:1,title:'Publish help',body:'A workflow task',state:'open',labels:['doc'],milestone:'Infrastructure'},{number:2,title:'Review drill',body:'History task',state:'closed',labels:[],milestone:null}],files:[{path:'README.md',text:'Perryville reference',size:100},{path:'explorer/app.js',text:'hidden',size:1},{path:'source/rules.md',text:'formation',size:100}]};
+const items=x.buildItems(data);x.setItems(items);
+assert.equal(items.length,4);
+assert.equal(x.isSiteFile('explorer/app.js'),true);
+assert.equal(x.isSiteFile('source/rules.md'),false);
+assert.deepEqual(x.searchTerms('"two words" help'),['two words','help']);
+x.state.query='formation';assert.deepEqual(x.filteredItems().map(i=>i.title),['rules']);
+x.state.query='';x.state.milestone='m:Infrastructure';assert.deepEqual(x.filteredItems().map(i=>i.title),['Publish help']);
+x.state.milestone='none';assert.deepEqual(x.filteredItems().map(i=>i.title),['Review drill']);
+x.state.milestone='all';x.state.kind='tasks';x.state.taskState='closed';assert.deepEqual(x.filteredItems().map(i=>i.title),['Review drill']);
+x.state.kind='files';x.state.taskState='all';x.state.types=new Set(['Markdown']);assert.equal(x.filteredItems().length,2);
+console.log('Explorer search, file exclusions, issue states and milestone filters passed.');

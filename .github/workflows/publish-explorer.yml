@@ -1,0 +1,56 @@
+name: Build and publish Perryville Explorer
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  issues:
+    types: [opened, edited, closed, reopened, milestoned, demilestoned, labeled, unlabeled]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: perryville-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Validate Explorer
+        run: |
+          node --input-type=module --check < explorer/app.js
+          node scripts/test-explorer.mjs
+      - name: Assemble published files and refresh fallback data
+        run: |
+          mkdir -p _site
+          cp -a explorer/. _site/
+          node scripts/build-snapshot.mjs _site/snapshot.js
+          touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/snapshot.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
