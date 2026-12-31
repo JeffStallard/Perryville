@@ -28,7 +28,7 @@ Do not delete `content` after merging. Before beginning a new authoring cycle, m
 
 ### 1. Plan
 
-Create or update the corresponding issue in the [Perryville Online Help project](https://github.com/users/JeffStallard/projects/5). Identify the audience, purpose, affected gameplay mechanics, related topics, and visuals that will explain the mechanic better than prose.
+Create or update the corresponding issue in the [Perryville Online Help project](https://github.com/users/JeffStallard/projects/5) (requires project access; excluded from public link checking). Identify the audience, purpose, affected gameplay mechanics, related topics, and visuals that will explain the mechanic better than prose.
 
 ### 2. Analyze the source
 

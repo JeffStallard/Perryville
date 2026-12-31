@@ -21,8 +21,9 @@ jobs:
           mkdir -p qa-reports
           (
             set -e
-            gh release download --repo errata-ai/vale --pattern '*Linux_64-bit.tar.gz' --dir "$RUNNER_TEMP"
-            tar -xzf "$RUNNER_TEMP"/Vale_*Linux_64-bit.tar.gz -C "$RUNNER_TEMP"
+            mkdir -p .vale/styles
+            gh release download --repo errata-ai/vale --pattern '*Linux_64-bit.tar.gz' --output "$RUNNER_TEMP/vale.tar.gz"
+            tar -xzf "$RUNNER_TEMP/vale.tar.gz" -C "$RUNNER_TEMP"
             "$RUNNER_TEMP/vale" sync
             "$RUNNER_TEMP/vale" Documentation help
           ) 2>&1 | tee qa-reports/vale.txt
@@ -47,7 +48,7 @@ jobs:
         continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:
-          args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 "Documentation/**/*.md" "help/**/*.md"'
+          args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 --exclude "^https://github\.com/users/JeffStallard/projects/5(/.*)?$" "Documentation/**/*.md" "help/**/*.md"'
           format: markdown
           output: lychee/out.md
           fail: true
