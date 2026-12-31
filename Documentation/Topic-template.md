@@ -1,6 +1,6 @@
 # Help topic template
 
-Use this template for individual topics in `help/`. Replace placeholders with verified information. Keep front matter associated with the topic so it can be checked and used by a future publishing framework. Do not publish the template itself.
+Use this template for individual topics in `help/`. Replace placeholders with verified information. Keep front matter associated with the topic so it can be checked and used by a future publishing framework. Don't publish the template itself.
 
 ```markdown
 ---
@@ -37,8 +37,8 @@ paragraphs, when useful. Explain how the citation relates to the topic.
 ## Validation notes
 
 - Set `game_version` to the designer's actual build identifier if one becomes available. Otherwise retain `not-versioned`.
-- Record the actual source date or revision. Do not guess.
-- Replace `pending` in `last_verified` with an ISO date only after validation; explain what and how the topic was validated in its issue.
-- Omit procedure, visual, rules, or historical-reference sections that do not serve the topic.
+- Record the actual source date or revision. Don't guess.
+- Replace `pending` in `last_verified` with a date in `YYYY-MM-DD` format after validation. Record what you validated and how in the topic issue.
+- Omit procedure, visual, rules, or historical-reference sections that don't serve the topic.
 - Use relative file references for images and links. Verify the depicted movement or relationship, not just the presence of the file.
-- A cited historical instruction does not establish that the game implements it.
+- A cited historical instruction doesn't establish that the game implements it.
