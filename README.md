@@ -7,7 +7,7 @@ A documentation project for a historically realistic American Civil War strategy
 - [Repository Explorer](https://jeffstallard.github.io/Perryville/) — public read-only search and previews for issues and approved repository files.
 - [Documentation project board](https://github.com/users/JeffStallard/projects/5) — backlog and workflow status.
 - [Documentation pipeline](Documentation/Pipeline.md) — authoring, review, QA, publication, and version tracking.
-- [Professional portfolio](https://jeffstallard.github.io/Digital-Asset-Management/portfolio-site/).
+- [Professional portfolio](https://jeffstallard.github.io/Portfolio/).
 
 ## Repository layout
 
